@@ -1,10 +1,27 @@
 {% extends 'base.html' %}
+{% block title %}Photos · Embon'antSary{% endblock %}
 {% block content %}
-    <h2>Flux de photos</h2>
-    <div class="grid-container">
-        {% for photo in page_obj %}
-            {% include 'blog/partials/photo_snippet.html' %}
-        {% endfor %}
-    </div>
-    {% include 'partials/page_navigator.html' %}
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">Galerie</span>
+            <h1 class="page-title">Flux de photos</h1>
+            <p class="page-lede">Toutes les photos partagées par les personnes que vous suivez.</p>
+        </div>
+    </header>
+
+    {% if page_obj.object_list %}
+        <div class="feed-grid">
+            {% for photo in page_obj %}
+                {% include 'blog/partials/photo_snippet.html' %}
+            {% endfor %}
+        </div>
+        {% include 'partials/page_navigator.html' %}
+    {% else %}
+        <div class="empty-state">
+            <div class="auth-icon" aria-hidden="true">▧</div>
+            <h2>Aucune photo pour l’instant</h2>
+            <p>Les photos des personnes que vous suivez s’afficheront ici.</p>
+            <a class="btn btn-primary" href="{% url 'follow_users' %}">Suivre des utilisateurs</a>
+        </div>
+    {% endif %}
 {% endblock content %}

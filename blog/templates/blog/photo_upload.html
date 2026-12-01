@@ -1,9 +1,22 @@
 {% extends 'base.html' %}
+{% block title %}Téléverser une photo · Embon'antSary{% endblock %}
 {% block content %}
-    <h2>Télécharger une photo</h2>
-    <form method="post" enctype="multipart/form-data">
-        {{ form.as_p }}
-        {% csrf_token %}
-        <button type="submit" class="publish">Publier</button>
-    </form>
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">Nouvelle photo</span>
+            <h1 class="page-title">Téléverser une photo</h1>
+            <p class="page-lede">Partagez une image avec vos abonnés, accompagnée d’une courte légende.</p>
+        </div>
+    </header>
+
+    <div class="card form-card">
+        <form method="post" enctype="multipart/form-data" class="form-stack">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Publier la photo</button>
+                <a class="btn btn-ghost" href="{% url 'home' %}">Annuler</a>
+            </div>
+        </form>
+    </div>
 {% endblock content %}

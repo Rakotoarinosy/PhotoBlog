@@ -12,6 +12,14 @@ class Migration(migrations.Migration):
 
 
     def create_groups(apps, schema_editor):
+        # Sur une base neuve, les permissions ne sont créées qu'à la fin de
+        # `migrate` : on les force ici pour que les .get() ci-dessous marchent.
+        from django.contrib.auth.management import create_permissions
+        for app_config in apps.get_app_configs():
+            app_config.models_module = True
+            create_permissions(app_config, verbosity=0)
+            app_config.models_module = None
+
         User = apps.get_model('authentication', 'User')
         Group = apps.get_model('auth', 'Group')
         Permission = apps.get_model('auth', 'Permission')

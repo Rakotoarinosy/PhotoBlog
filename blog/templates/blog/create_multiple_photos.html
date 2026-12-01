@@ -1,9 +1,29 @@
 {% extends 'base.html' %}
+{% block title %}Ajouter plusieurs photos · Embon'antSary{% endblock %}
 {% block content %}
-    <h2>Télécharger plusieurs photos</h2>
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">Nouvelles photos</span>
+            <h1 class="page-title">Ajouter plusieurs photos</h1>
+            <p class="page-lede">Téléversez jusqu’à {{ formset.total_form_count }} photos en une seule fois.</p>
+        </div>
+    </header>
+
     <form method="post" enctype="multipart/form-data">
-        {{ formset.as_p }}
         {% csrf_token %}
-        <button type="submit" class="publish">Publier</button>
+        {{ formset.management_form }}
+        {% if formset.non_form_errors %}{{ formset.non_form_errors }}{% endif %}
+        <div class="photo-slots">
+            {% for form in formset %}
+                <div class="photo-slot">
+                    <div class="photo-slot-title">Photo {{ forloop.counter }}</div>
+                    <div class="form-stack">{{ form.as_p }}</div>
+                </div>
+            {% endfor %}
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Publier les photos</button>
+            <a class="btn btn-ghost" href="{% url 'home' %}">Annuler</a>
+        </div>
     </form>
 {% endblock content %}

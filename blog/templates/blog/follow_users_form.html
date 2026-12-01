@@ -1,9 +1,22 @@
 {% extends 'base.html' %}
+{% block title %}Suivre des utilisateurs · Embon'antSary{% endblock %}
 {% block content %}
-    <h2>Suivre des utilisateurs</h2>
-    <form method="post">
-        {{ form.as_p }}
-        {% csrf_token %}
-        <button type="submit" class="publish">Confirmer</button>
-    </form>
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">Communauté</span>
+            <h1 class="page-title">Suivre des utilisateurs</h1>
+            <p class="page-lede">Choisissez les personnes dont vous voulez voir les publications dans votre flux. Maintenez <kbd>Ctrl</kbd> (ou <kbd>⌘</kbd>) pour en sélectionner plusieurs.</p>
+        </div>
+    </header>
+
+    <div class="card form-card">
+        <form method="post" class="form-stack">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Confirmer</button>
+                <a class="btn btn-ghost" href="{% url 'home' %}">Annuler</a>
+            </div>
+        </form>
+    </div>
 {% endblock content %}

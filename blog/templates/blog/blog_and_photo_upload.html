@@ -1,12 +1,29 @@
 {% extends 'base.html' %}
+{% block title %}Écrire un billet · Embon'antSary{% endblock %}
 {% block content %}
-    <h2>Créer un article de blog et télécharger une photo</h2>
-    <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        <h3>Article de blog</h3>
-        {{ blog_form.as_p }}
-        <h3>Photo</h3>
-        {{ photo_form.as_p }}
-        <button type="submit" class="publish">Publier</button>
-    </form>
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">Nouveau billet</span>
+            <h1 class="page-title">Écrire un billet</h1>
+            <p class="page-lede">Racontez votre histoire et illustrez-la avec une photo.</p>
+        </div>
+    </header>
+
+    <div class="card form-card">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <section class="form-section form-stack">
+                <h2 class="section-heading"><span class="step">1</span>Le billet</h2>
+                {{ blog_form.as_p }}
+            </section>
+            <section class="form-section form-stack">
+                <h2 class="section-heading"><span class="step">2</span>La photo</h2>
+                {{ photo_form.as_p }}
+            </section>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Publier le billet</button>
+                <a class="btn btn-ghost" href="{% url 'home' %}">Annuler</a>
+            </div>
+        </form>
+    </div>
 {% endblock content %}

@@ -1,9 +1,21 @@
 {% extends 'base.html' %}
+{% block title %}Connexion · Embon'antSary{% endblock %}
 {% block content %}
-    <form method="post">
-        {{ form.as_p }}
-        {% csrf_token %}
-        <button type="submit" class="publish">Se connecter</button>
-    </form>
-    <p>Pas encore membre ? <a href="{% url 'signup' %}">Inscrivez-vous maintenant !</a></p>
+    <div class="auth-shell">
+        <div class="card auth-card">
+            <header class="page-header centered">
+                <div>
+                    <span class="eyebrow">Bon retour</span>
+                    <h1 class="page-title">Connexion</h1>
+                    <p class="page-lede">Retrouvez les histoires en images de votre communauté.</p>
+                </div>
+            </header>
+            <form method="post" class="form-stack">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+            </form>
+            <p class="auth-footer">Pas encore membre ? <a href="{% url 'signup' %}">Créer un compte</a></p>
+        </div>
+    </div>
 {% endblock content %}

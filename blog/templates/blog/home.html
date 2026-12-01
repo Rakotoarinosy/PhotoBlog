@@ -1,30 +1,35 @@
 {% extends 'base.html' %}
 {% load blog_extras %}
+{% block title %}Votre flux · Embon'antSary{% endblock %}
 {% block content %}
-    <h2>Votre flux</h2>
-    <div class="grid-container">
-        {% for instance in page_obj %}
-            {% if instance|model_type == "Blog" %}
-                {% include "blog/partials/blog_snippet.html" with blog=instance %}
-            {% elif instance|model_type == "Photo" %}
-                {% include 'blog/partials/photo_snippet.html' with photo=instance %}
-            {% endif %}
-        {% endfor %}
-        <span>
-            {% if page_obj.has_previous %}
-                <a href="?page=1">« première</a>
-                <a href="?page={{ page_obj.previous_page_number }}">précédente</a>
-            {% endif %}
-        
-            <span>
-                Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}.
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">Accueil</span>
+            <h1 class="page-title">Votre flux</h1>
+            <p class="page-lede">Les derniers billets et photos des personnes que vous suivez.</p>
+        </div>
+        {% if perms.blog.add_blog %}
+            <a class="btn btn-primary" href="{% url 'blog_create' %}">✎ Écrire un billet</a>
+        {% endif %}
+    </header>
 
-            </span>
-            {% if page_obj.has_next %}
-                <a href="?page={{ page_obj.next_page_number }}">suivante</a>
-                
-                <a href="?page={{ page_obj.paginator.num_pages }}">dernière »</a>
-            {% endif %}
-        </span>
-    </div>
+    {% if page_obj.object_list %}
+        <div class="feed-grid">
+            {% for instance in page_obj %}
+                {% if instance|model_type == "Blog" %}
+                    {% include "blog/partials/blog_snippet.html" with blog=instance %}
+                {% elif instance|model_type == "Photo" %}
+                    {% include "blog/partials/photo_snippet.html" with photo=instance %}
+                {% endif %}
+            {% endfor %}
+        </div>
+        {% include "partials/page_navigator.html" %}
+    {% else %}
+        <div class="empty-state">
+            <div class="auth-icon" aria-hidden="true">♡</div>
+            <h2>Votre flux est encore vide</h2>
+            <p>Suivez d’autres membres pour voir apparaître leurs billets et leurs photos ici.</p>
+            <a class="btn btn-primary" href="{% url 'follow_users' %}">Trouver des personnes à suivre</a>
+        </div>
+    {% endif %}
 {% endblock content %}
