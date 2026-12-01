@@ -40,6 +40,7 @@ urlpatterns = [
     path('espace/photo/nouvelle/', blog.views.photo_upload, name='photo_upload'),
     path('espace/photos/', blog.views.create_multiple_photos, name='create_multiple_photos'),
     path('espace/devis/', blog.views.quote_requests, name='quote_requests'),
+    path('espace/parametres/', blog.views.site_settings, name='site_settings'),
     path('espace/categories/', blog.views.category_list, name='category_list'),
     path('espace/categories/nouvelle/', blog.views.category_form, name='category_create'),
     path('espace/categories/<int:category_id>/modifier/', blog.views.category_form, name='category_edit'),

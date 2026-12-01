@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Paramètres du site · {{ site.brand }}{% endblock %}
+{% block content %}
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">Site public</span>
+            <h1 class="page-title">Paramètres du site</h1>
+            <p class="page-lede">Votre identité, votre présentation et vos coordonnées. Les changements sont visibles immédiatement sur le site.</p>
+        </div>
+        <a class="btn btn-ghost" href="{% url 'site_home' %}" target="_blank" rel="noopener">Voir le site ↗</a>
+    </header>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="card form-card">
+            <section class="form-section form-stack">
+                <h2 class="section-heading"><span class="step">1</span>Identité</h2>
+                {% for field in form %}{% if field.name in 'brand tagline photographer portrait' %}
+                    <p>{{ field.errors }}{{ field.label_tag }}{{ field }}{% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}</p>
+                {% endif %}{% endfor %}
+            </section>
+            <section class="form-section form-stack">
+                <h2 class="section-heading"><span class="step">2</span>Présentation</h2>
+                {% for field in form %}{% if field.name in 'headline intro bio' %}
+                    <p>{{ field.errors }}{{ field.label_tag }}{{ field }}{% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}</p>
+                {% endif %}{% endfor %}
+            </section>
+            <section class="form-section form-stack">
+                <h2 class="section-heading"><span class="step">3</span>Contact & réseaux</h2>
+                {% for field in form %}{% if field.name in 'city email phone instagram facebook' %}
+                    <p>{{ field.errors }}{{ field.label_tag }}{{ field }}{% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}</p>
+                {% endif %}{% endfor %}
+            </section>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </div>
+        </div>
+    </form>
+{% endblock content %}

@@ -128,29 +128,5 @@ LOGOUT_REDIRECT_URL = 'site_home'
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR.joinpath('media/')
 
-# --------------------------------------------------------------------------
-# Identité du photographe : tout le site public lit ces valeurs.
-# Remplacez-les par celles du vrai photographe.
-# --------------------------------------------------------------------------
-SITE_INFO = {
-    'brand': "Embon'antSary",
-    'tagline': 'Histoires en images',
-    'photographer': 'Fehizoro Rakotoarinosy',  # nom fictif, à remplacer
-    'headline': 'Photographe de mariages, portraits & événements d’entreprise',
-    'intro': (
-        'Je raconte vos moments importants avec des images naturelles, '
-        'lumineuses et pleines d’émotion.'
-    ),
-    'bio': (
-        'Photographe depuis plus de dix ans, j’accompagne couples, familles et '
-        'entreprises avec une approche discrète : je capte les instants vrais '
-        'plutôt que les poses figées.\n\n'
-        'Chaque reportage est livré dans une galerie en ligne, retouché avec soin, '
-        'prêt à être partagé ou imprimé.'
-    ),
-    'city': 'Antananarivo',
-    'email': 'fehizoro@rakotoarinosy.com',
-    'phone': '+261 34 12 543 38',
-    'instagram': 'https://instagram.com/',
-    'facebook': 'https://facebook.com/',
-}
+# L'identité du photographe (nom, bio, contact…) est en base :
+# modèle blog.SiteSettings, modifiable dans Espace → Paramètres du site.

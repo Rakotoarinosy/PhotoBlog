@@ -45,6 +45,9 @@
                     {% endif %}
                     <span class="nav-label nav-label-spaced">Compte</span>
                     <a href="{% url 'site_home' %}"><span class="nav-icon" aria-hidden="true">◎</span>Voir le site public</a>
+                    {% if perms.blog.add_blog %}
+                        <a href="{% url 'site_settings' %}" {% if url_name == 'site_settings' %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">⚙</span>Paramètres du site</a>
+                    {% endif %}
                     <a href="{% url 'upload_profile_photo' %}" {% if url_name == 'upload_profile_photo' %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">◉</span>Photo de profil</a>
                     <a href="{% url 'password_change' %}" {% if url_name == 'password_change' %}aria-current="page"{% endif %}><span class="nav-icon" aria-hidden="true">🔒</span>Mot de passe</a>
                 </nav>

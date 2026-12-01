@@ -234,3 +234,21 @@ def category_delete(request, category_id):
         'category': category,
         'other_categories': models.Category.objects.exclude(pk=category.pk),
     })
+
+
+# ---------------------------------------------------------------------------
+# Paramètres du site (instance unique)
+# ---------------------------------------------------------------------------
+
+@login_required
+@permission_required('blog.add_blog', raise_exception=True)
+def site_settings(request):
+    instance = models.SiteSettings.load()
+    form = forms.SiteSettingsForm(instance=instance)
+    if request.method == 'POST':
+        form = forms.SiteSettingsForm(request.POST, request.FILES, instance=instance)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Paramètres du site enregistrés.')
+            return redirect('site_settings')
+    return render(request, 'blog/site_settings.html', {'form': form})

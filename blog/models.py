@@ -123,3 +123,49 @@ class QuoteRequest(models.Model):
 
     def __str__(self):
         return f'{self.name} – {self.category or "?"}'
+
+
+class SiteSettings(models.Model):
+    """Identité du photographe : une seule ligne, modifiable depuis l'espace photographe."""
+    brand = models.CharField(max_length=64, default="Embon'antSary", verbose_name='nom du site')
+    tagline = models.CharField(
+        max_length=64, blank=True, default='Histoires en images', verbose_name='slogan',
+        help_text='Petite ligne sous le logo.')
+    photographer = models.CharField(
+        max_length=128, default='Votre nom', verbose_name='nom du photographe')
+    portrait = models.ImageField(
+        blank=True, verbose_name='portrait',
+        help_text='Photo affichée sur la page « À propos ».')
+    headline = models.CharField(
+        max_length=160, default='Photographe de mariages, portraits & événements',
+        verbose_name='titre d’accroche',
+        help_text='Grand titre de la page d’accueil.')
+    intro = models.TextField(
+        blank=True, verbose_name='introduction',
+        help_text='Une ou deux phrases sous le titre d’accroche.')
+    bio = models.TextField(blank=True, verbose_name='biographie',
+                           help_text='Texte de la page « À propos ». Sautez une ligne pour un nouveau paragraphe.')
+    city = models.CharField(max_length=64, blank=True, verbose_name='ville')
+    email = models.EmailField(blank=True, verbose_name='e-mail de contact')
+    phone = models.CharField(max_length=32, blank=True, verbose_name='téléphone')
+    instagram = models.URLField(blank=True, verbose_name='lien Instagram')
+    facebook = models.URLField(blank=True, verbose_name='lien Facebook')
+
+    class Meta:
+        verbose_name = 'paramètres du site'
+        verbose_name_plural = 'paramètres du site'
+
+    def __str__(self):
+        return self.brand
+
+    def save(self, *args, **kwargs):
+        self.pk = 1  # instance unique
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        pass  # on ne supprime jamais les paramètres
+
+    @classmethod
+    def load(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj

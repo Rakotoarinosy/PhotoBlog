@@ -46,6 +46,17 @@ class CategoryForm(forms.ModelForm):
         return slug
 
 
+class SiteSettingsForm(forms.ModelForm):
+    class Meta:
+        model = models.SiteSettings
+        fields = ['brand', 'tagline', 'photographer', 'portrait', 'headline', 'intro', 'bio',
+                  'city', 'email', 'phone', 'instagram', 'facebook']
+        widgets = {
+            'intro': forms.Textarea(attrs={'rows': 3}),
+            'bio': forms.Textarea(attrs={'rows': 8}),
+        }
+
+
 class DeleteBlogForm(forms.Form):
     delete_blog = forms.BooleanField(widget=forms.HiddenInput, initial=True)
 

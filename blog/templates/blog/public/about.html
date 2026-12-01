@@ -5,7 +5,11 @@
     <div class="container section">
         <div class="about">
             <div class="about-photo">
-                <img src="{% static 'images/default_profile.png' %}" alt="Portrait de {{ site.photographer }}">
+                {% if site.portrait %}
+                    <img src="{{ site.portrait.url }}" alt="Portrait de {{ site.photographer }}">
+                {% else %}
+                    <img src="{% static 'images/default_profile.png' %}" alt="Portrait de {{ site.photographer }}">
+                {% endif %}
             </div>
             <div>
                 <span class="eyebrow">À propos</span>
