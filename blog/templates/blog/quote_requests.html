@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Demandes de devis · {{ site.brand }}{% endblock %}
+{% block content %}
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">Clients</span>
+            <h1 class="page-title">Demandes de devis</h1>
+            <p class="page-lede">Les demandes envoyées depuis le formulaire de contact du site.</p>
+        </div>
+    </header>
+    {% if quotes %}
+        <div class="quote-list">
+            {% for quote in quotes %}
+                {% include 'blog/partials/quote_row.html' %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="auth-icon" aria-hidden="true">✉</div>
+            <h2>Aucune demande pour l’instant</h2>
+            <p>Les demandes de devis envoyées depuis le site apparaîtront ici.</p>
+            <a class="btn btn-ghost" href="{% url 'contact' %}">Voir le formulaire</a>
+        </div>
+    {% endif %}
+{% endblock content %}

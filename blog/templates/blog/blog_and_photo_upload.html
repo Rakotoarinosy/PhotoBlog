@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
-{% block title %}Écrire un billet · Embon'antSary{% endblock %}
+{% block title %}Nouveau reportage · {{ site.brand }}{% endblock %}
 {% block content %}
     <header class="page-header">
         <div>
-            <span class="eyebrow">Nouveau billet</span>
-            <h1 class="page-title">Écrire un billet</h1>
-            <p class="page-lede">Racontez votre histoire et illustrez-la avec une photo.</p>
+            <span class="eyebrow">Nouveau reportage</span>
+            <h1 class="page-title">Nouveau reportage</h1>
+            <p class="page-lede">Choisissez la catégorie, racontez l’événement et ajoutez une photo de couverture. Vous pourrez compléter la galerie ensuite.</p>
         </div>
     </header>
 
@@ -13,15 +13,15 @@
         <form method="post" enctype="multipart/form-data">
             {% csrf_token %}
             <section class="form-section form-stack">
-                <h2 class="section-heading"><span class="step">1</span>Le billet</h2>
+                <h2 class="section-heading"><span class="step">1</span>Le reportage</h2>
                 {{ blog_form.as_p }}
             </section>
             <section class="form-section form-stack">
-                <h2 class="section-heading"><span class="step">2</span>La photo</h2>
+                <h2 class="section-heading"><span class="step">2</span>La couverture</h2>
                 {{ photo_form.as_p }}
             </section>
             <div class="form-actions">
-                <button type="submit" class="btn btn-primary">Publier le billet</button>
+                <button type="submit" class="btn btn-primary">Publier le reportage</button>
                 <a class="btn btn-ghost" href="{% url 'home' %}">Annuler</a>
             </div>
         </form>

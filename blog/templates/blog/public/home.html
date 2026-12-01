@@ -1,0 +1,81 @@
+{% extends 'public_base.html' %}
+{% block content %}
+    <section class="hero">
+        {% if featured.photo %}
+            <img class="hero-bg" src="{{ featured.photo.image.url }}" alt="">
+        {% endif %}
+        <div class="hero-shade"></div>
+        <div class="container hero-inner">
+            <span class="eyebrow eyebrow-light">{{ site.photographer }} · {{ site.city }}</span>
+            <h1 class="hero-title">{{ site.headline }}</h1>
+            <p class="hero-lede">{{ site.intro }}</p>
+            <div class="hero-actions">
+                <a class="btn btn-accent btn-lg" href="{% url 'contact' %}">Demander un devis</a>
+                <a class="btn btn-light btn-lg" href="{% url 'portfolio' %}">Voir le portfolio</a>
+            </div>
+        </div>
+        {% if featured %}
+            <a class="hero-credit" href="{% url 'view_blog' featured.id %}">À la une : <strong>{{ featured.title }}</strong> →</a>
+        {% endif %}
+    </section>
+
+    <section class="section container">
+        <header class="section-header">
+            <span class="eyebrow">Prestations</span>
+            <h2 class="section-title">Ce que je photographie</h2>
+        </header>
+        <div class="category-grid">
+            {% for item in category_covers %}
+                <a class="category-card" href="{{ item.category.get_absolute_url }}">
+                    {% if item.cover %}<img src="{{ item.cover.photo.image.url }}" alt="" loading="lazy">{% endif %}
+                    <div class="category-copy">
+                        <h3>{{ item.category.name }}</h3>
+                        {% if item.category.description %}<p>{{ item.category.description }}</p>{% endif %}
+                        <span>Voir les reportages →</span>
+                    </div>
+                </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    {% if latest %}
+        <section class="section container">
+            <header class="section-header split">
+                <div>
+                    <span class="eyebrow">Portfolio</span>
+                    <h2 class="section-title">Derniers reportages</h2>
+                </div>
+                <a class="btn btn-ghost" href="{% url 'portfolio' %}">Tout le portfolio</a>
+            </header>
+            <div class="feed-grid">
+                {% for blog in latest %}
+                    {% include 'blog/partials/reportage_card.html' %}
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    <section class="section container">
+        <div class="process">
+            <header class="section-header">
+                <span class="eyebrow">Comment ça marche</span>
+                <h2 class="section-title">De votre demande à vos photos</h2>
+            </header>
+            <ol class="steps">
+                <li><span class="step">1</span><h3>On échange</h3><p>Vous me décrivez votre événement, je vous envoie un devis sous 48 h.</p></li>
+                <li><span class="step">2</span><h3>Le jour J</h3><p>Je photographie en toute discrétion pour capter les vrais moments.</p></li>
+                <li><span class="step">3</span><h3>La livraison</h3><p>Vos photos retouchées arrivent dans une galerie en ligne privée.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="cta-band">
+        <div class="container cta-inner">
+            <div>
+                <h2>Un événement à venir ?</h2>
+                <p>Les dates partent vite : parlons-en dès maintenant.</p>
+            </div>
+            <a class="btn btn-accent btn-lg" href="{% url 'contact' %}">Demander un devis</a>
+        </div>
+    </section>
+{% endblock content %}

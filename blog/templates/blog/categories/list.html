@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block title %}Catégories · {{ site.brand }}{% endblock %}
+{% block content %}
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">Portfolio</span>
+            <h1 class="page-title">Catégories</h1>
+            <p class="page-lede">Les types d’événements que vous couvrez. Elles apparaissent sur l’accueil, dans les filtres du portfolio et dans le formulaire de devis.</p>
+        </div>
+        <a class="btn btn-primary" href="{% url 'category_create' %}">＋ Nouvelle catégorie</a>
+    </header>
+
+    {% if category_list %}
+        <div class="table-card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Ordre</th>
+                        <th scope="col">Nom</th>
+                        <th scope="col">Adresse</th>
+                        <th scope="col">Reportages</th>
+                        <th scope="col"><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cat in category_list %}
+                        <tr>
+                            <td class="muted">{{ cat.order }}</td>
+                            <td>
+                                <strong>{{ cat.name }}</strong>
+                                {% if cat.description %}<span class="cell-sub">{{ cat.description }}</span>{% endif %}
+                            </td>
+                            <td><a href="{{ cat.get_absolute_url }}" class="muted">/portfolio/{{ cat.slug }}/</a></td>
+                            <td><span class="tag">{{ cat.nb_reportages }}</span></td>
+                            <td class="row-actions">
+                                <a class="btn btn-ghost btn-sm" href="{% url 'category_edit' cat.id %}">Modifier</a>
+                                <a class="btn btn-ghost btn-sm btn-ghost-danger" href="{% url 'category_delete' cat.id %}">Supprimer</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="auth-icon" aria-hidden="true">▤</div>
+            <h2>Aucune catégorie</h2>
+            <p>Créez au moins une catégorie avant de publier un reportage.</p>
+            <a class="btn btn-primary" href="{% url 'category_create' %}">Créer une catégorie</a>
+        </div>
+    {% endif %}
+{% endblock content %}

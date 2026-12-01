@@ -1,0 +1,34 @@
+{% extends 'public_base.html' %}
+{% block title %}Demander un devis · {{ site.brand }}{% endblock %}
+{% block content %}
+    <div class="container section">
+        <div class="contact">
+            <div class="contact-intro">
+                <span class="eyebrow">Contact</span>
+                <h1 class="page-title">Parlons de votre événement</h1>
+                <p class="page-lede">Remplissez ce formulaire : je vous réponds sous 48 h avec un devis personnalisé.</p>
+                <ul class="contact-details">
+                    <li><span>E-mail</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+                    <li><span>Téléphone</span><a href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a></li>
+                    <li><span>Basé·e à</span>{{ site.city }}</li>
+                </ul>
+            </div>
+            <div class="card">
+                <form method="post" class="form-stack form-grid">
+                    {% csrf_token %}
+                    {{ form.non_field_errors }}
+                    {% for field in form %}
+                        <p class="{% if field.name == 'message' or field.name == 'location' %}span-2{% endif %}">
+                            {{ field.errors }}
+                            {{ field.label_tag }}
+                            {{ field }}
+                        </p>
+                    {% endfor %}
+                    <div class="form-actions span-2">
+                        <button type="submit" class="btn btn-primary btn-block">Envoyer ma demande</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

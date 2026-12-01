@@ -1,0 +1,27 @@
+{% extends 'public_base.html' %}
+{% load static %}
+{% block title %}À propos · {{ site.brand }}{% endblock %}
+{% block content %}
+    <div class="container section">
+        <div class="about">
+            <div class="about-photo">
+                <img src="{% static 'images/default_profile.png' %}" alt="Portrait de {{ site.photographer }}">
+            </div>
+            <div>
+                <span class="eyebrow">À propos</span>
+                <h1 class="page-title">Bonjour, je suis {{ site.photographer }}</h1>
+                <p class="page-lede">{{ site.headline }}, basé·e à {{ site.city }}.</p>
+                <div class="article-content about-text">{{ site.bio }}</div>
+                <ul class="about-list">
+                    {% for cat in categories %}
+                        <li><a href="{{ cat.get_absolute_url }}">{{ cat.name }}</a></li>
+                    {% endfor %}
+                </ul>
+                <div class="hero-actions">
+                    <a class="btn btn-accent" href="{% url 'contact' %}">Demander un devis</a>
+                    <a class="btn btn-ghost" href="{% url 'portfolio' %}">Voir mon travail</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

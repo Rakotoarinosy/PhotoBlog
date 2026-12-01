@@ -1,0 +1,69 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#f6f4ef">
+        <meta name="description" content="{% block meta_description %}{{ site.photographer }} – {{ site.headline }}{% endblock %}">
+        <title>{% block title %}{{ site.brand }} – {{ site.headline }}{% endblock %}</title>
+        <link rel="stylesheet" href="{% static 'app.css' %}">
+    </head>
+    <body class="public">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a class="brand brand-dark" href="{% url 'site_home' %}">
+                    <span class="brand-mark" aria-hidden="true">{{ site.brand|first }}</span>
+                    <span>{{ site.brand }}<small>{{ site.tagline }}</small></span>
+                </a>
+                <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Ouvrir le menu">
+                <label for="nav-toggle" class="nav-toggle-btn" aria-hidden="true"><span></span></label>
+                {% with url_name=request.resolver_match.url_name %}
+                <nav class="topnav" aria-label="Navigation principale">
+                    <a href="{% url 'site_home' %}" {% if url_name == 'site_home' %}aria-current="page"{% endif %}>Accueil</a>
+                    <a href="{% url 'portfolio' %}" {% if url_name == 'portfolio' or url_name == 'portfolio_category' or url_name == 'view_blog' %}aria-current="page"{% endif %}>Portfolio</a>
+                    <a href="{% url 'about' %}" {% if url_name == 'about' %}aria-current="page"{% endif %}>À propos</a>
+                    {% if perms.blog.add_blog %}
+                        <a href="{% url 'home' %}">Mon espace</a>
+                    {% endif %}
+                    <a class="btn btn-accent" href="{% url 'contact' %}">Demander un devis</a>
+                </nav>
+                {% endwith %}
+            </div>
+        </header>
+
+        <main class="public-main">
+            {% include 'partials/messages.html' %}
+            {% block content %}{% endblock content %}
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <div>
+                    <a class="brand" href="{% url 'site_home' %}">
+                        <span class="brand-mark" aria-hidden="true">{{ site.brand|first }}</span>
+                        <span>{{ site.brand }}<small>{{ site.tagline }}</small></span>
+                    </a>
+                    <p class="footer-text">{{ site.headline }}, basé·e à {{ site.city }}.</p>
+                </div>
+                <div>
+                    <h2 class="footer-title">Portfolio</h2>
+                    {% for cat in categories %}
+                        <a href="{{ cat.get_absolute_url }}">{{ cat.name }}</a>
+                    {% endfor %}
+                </div>
+                <div>
+                    <h2 class="footer-title">Contact</h2>
+                    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+                    <a href="tel:{{ site.phone|cut:' ' }}">{{ site.phone }}</a>
+                    {% if site.instagram %}<a href="{{ site.instagram }}" rel="noopener">Instagram</a>{% endif %}
+                    {% if site.facebook %}<a href="{{ site.facebook }}" rel="noopener">Facebook</a>{% endif %}
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© {% now "Y" %} {{ site.photographer }} · {{ site.brand }}</span>
+                {% if not user.is_authenticated %}<a href="{% url 'login' %}">Espace photographe</a>{% endif %}
+            </div>
+        </footer>
+    </body>
+</html>

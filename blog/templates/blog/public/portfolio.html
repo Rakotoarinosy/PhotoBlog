@@ -1,0 +1,35 @@
+{% extends 'public_base.html' %}
+{% block title %}{% if current_category %}{{ current_category.name }}{% else %}Portfolio{% endif %} · {{ site.brand }}{% endblock %}
+{% block content %}
+    <div class="container section">
+        <header class="page-header centered">
+            <div>
+                <span class="eyebrow">Portfolio</span>
+                <h1 class="page-title">{% if current_category %}{{ current_category.name }}{% else %}Tous les reportages{% endif %}</h1>
+                <p class="page-lede">{% if current_category.description %}{{ current_category.description }}{% else %}Une sélection de reportages récents, racontés en images.{% endif %}</p>
+            </div>
+        </header>
+
+        <nav class="chips" aria-label="Filtrer par catégorie">
+            <a class="chip" href="{% url 'portfolio' %}" {% if not current_category %}aria-current="page"{% endif %}>Tous</a>
+            {% for cat in categories %}
+                <a class="chip" href="{{ cat.get_absolute_url }}" {% if current_category == cat %}aria-current="page"{% endif %}>{{ cat.name }}</a>
+            {% endfor %}
+        </nav>
+
+        {% if page_obj.object_list %}
+            <div class="feed-grid">
+                {% for blog in page_obj %}
+                    {% include 'blog/partials/reportage_card.html' %}
+                {% endfor %}
+            </div>
+            {% include 'partials/page_navigator.html' %}
+        {% else %}
+            <div class="empty-state">
+                <h2>Bientôt en ligne</h2>
+                <p>Les reportages de cette catégorie arrivent très prochainement.</p>
+                <a class="btn btn-primary" href="{% url 'contact' %}">Me contacter</a>
+            </div>
+        {% endif %}
+    </div>
+{% endblock content %}

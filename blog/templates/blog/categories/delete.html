@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Supprimer {{ category.name }} · {{ site.brand }}{% endblock %}
+{% block content %}
+    <a class="back-link" href="{% url 'category_list' %}">← Toutes les catégories</a>
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">Catégories</span>
+            <h1 class="page-title">Supprimer « {{ category.name }} »</h1>
+        </div>
+    </header>
+
+    <div class="card form-card danger-zone">
+        {% if category.nb_reportages %}
+            <h2 class="card-title">Cette catégorie est encore utilisée</h2>
+            <p class="card-subtitle">
+                {{ category.nb_reportages }} reportage{{ category.nb_reportages|pluralize }} y {{ category.nb_reportages|pluralize:"est,sont" }} rattaché{{ category.nb_reportages|pluralize }}.
+                Pour éviter de les perdre, changez d’abord leur catégorie{% if other_categories %} (par exemple vers « {{ other_categories.0.name }} »){% endif %} depuis la page de modification de chaque reportage.
+            </p>
+            <div class="form-actions">
+                <a class="btn btn-ghost" href="{{ category.get_absolute_url }}">Voir ces reportages</a>
+                <a class="btn btn-ghost" href="{% url 'category_list' %}">Retour</a>
+            </div>
+        {% else %}
+            <h2 class="card-title">Confirmer la suppression</h2>
+            <p class="card-subtitle">Aucun reportage n’utilise cette catégorie. Les demandes de devis qui la mentionnaient seront conservées, sans catégorie.</p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-danger">Supprimer définitivement</button>
+                    <a class="btn btn-ghost" href="{% url 'category_list' %}">Annuler</a>
+                </div>
+            </form>
+        {% endif %}
+    </div>
+{% endblock content %}

@@ -1,0 +1,16 @@
+<a class="post-card" href="{% url 'view_blog' blog.id %}">
+    <div class="post-media">
+        {% if blog.photo %}
+            <img src="{{ blog.photo.image.url }}" alt="{{ blog.photo.caption|default:blog.title }}" loading="lazy">
+        {% endif %}
+        <span class="badge badge-blog">{{ blog.category.name }}</span>
+    </div>
+    <div class="post-body">
+        <h3 class="post-title">{{ blog.title }}</h3>
+        <p class="post-caption">{{ blog.content|truncatewords:18 }}</p>
+        <div class="post-meta">
+            {% if blog.location %}<span>{{ blog.location }}</span><span class="dot" aria-hidden="true"></span>{% endif %}
+            <span>{% if blog.event_date %}{{ blog.event_date|date:"F Y" }}{% else %}{{ blog.date_created|date:"F Y" }}{% endif %}</span>
+        </div>
+    </div>
+</a>

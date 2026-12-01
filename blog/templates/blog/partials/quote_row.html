@@ -1,0 +1,22 @@
+<article class="quote{% if quote.handled %} quote-done{% endif %}">
+    <div class="quote-main">
+        <div class="quote-head">
+            <strong>{{ quote.name }}</strong>
+            {% if quote.category %}<span class="tag">{{ quote.category.name }}</span>{% endif %}
+            {% if quote.handled %}<span class="tag tag-success">Traitée</span>{% endif %}
+        </div>
+        <p class="quote-message">{{ quote.message|truncatewords:40 }}</p>
+        <div class="post-meta">
+            <a href="mailto:{{ quote.email }}">{{ quote.email }}</a>
+            {% if quote.phone %}<span class="dot" aria-hidden="true"></span><a href="tel:{{ quote.phone|cut:' ' }}">{{ quote.phone }}</a>{% endif %}
+            {% if quote.event_date %}<span class="dot" aria-hidden="true"></span><span>Le {{ quote.event_date|date:"j F Y" }}</span>{% endif %}
+            {% if quote.location %}<span class="dot" aria-hidden="true"></span><span>{{ quote.location }}</span>{% endif %}
+            <span class="dot" aria-hidden="true"></span><span>Reçue le {{ quote.date_created|date:"j M Y" }}</span>
+        </div>
+    </div>
+    <form method="post" action="{% url 'quote_requests' %}">
+        {% csrf_token %}
+        <input type="hidden" name="quote_id" value="{{ quote.id }}">
+        <button type="submit" class="btn btn-ghost btn-sm">{% if quote.handled %}Rouvrir{% else %}✓ Marquer traitée{% endif %}</button>
+    </form>
+</article>

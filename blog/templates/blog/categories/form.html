@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}{% if category %}Modifier {{ category.name }}{% else %}Nouvelle catégorie{% endif %} · {{ site.brand }}{% endblock %}
+{% block content %}
+    <a class="back-link" href="{% url 'category_list' %}">← Toutes les catégories</a>
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">Catégories</span>
+            <h1 class="page-title">{% if category %}Modifier « {{ category.name }} »{% else %}Nouvelle catégorie{% endif %}</h1>
+            <p class="page-lede">Par exemple : Baptêmes, Anniversaires, Mode, Immobilier…</p>
+        </div>
+    </header>
+
+    <div class="card form-card">
+        <form method="post" class="form-stack">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">{% if category %}Enregistrer{% else %}Créer la catégorie{% endif %}</button>
+                <a class="btn btn-ghost" href="{% url 'category_list' %}">Annuler</a>
+            </div>
+        </form>
+    </div>
+{% endblock content %}

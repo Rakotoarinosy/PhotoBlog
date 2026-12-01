@@ -1,0 +1,66 @@
+{% extends 'public_base.html' %}
+{% block title %}{{ blog.title }} · {{ site.brand }}{% endblock %}
+{% block meta_description %}{{ blog.content|truncatewords:25 }}{% endblock %}
+{% block content %}
+    <article class="container section">
+        <div class="article">
+            <a class="back-link" href="{{ blog.category.get_absolute_url }}">← {{ blog.category.name }}</a>
+
+            <header class="article-header">
+                <span class="eyebrow">{{ blog.category.name }}</span>
+                <h1 class="page-title">{{ blog.title }}</h1>
+                <div class="article-meta">
+                    <span>
+                        {% if blog.location %}{{ blog.location }} · {% endif %}
+                        {% if blog.event_date %}{{ blog.event_date|date:"j F Y" }}{% else %}{{ blog.date_created|date:"F Y" }}{% endif %}
+                    </span>
+                    {% if perms.blog.change_blog %}
+                        <span class="owner-actions">
+                            <a class="btn btn-ghost" href="{% url 'photo_upload' %}?reportage={{ blog.id }}">＋ Ajouter des photos</a>
+                            <a class="btn btn-ghost" href="{% url 'edit_blog' blog.id %}">✎ Modifier</a>
+                        </span>
+                    {% endif %}
+                </div>
+            </header>
+
+            {% if blog.photo %}
+                <figure class="article-figure">
+                    <img src="{{ blog.photo.image.url }}" alt="{{ blog.photo.caption|default:blog.title }}">
+                    {% if blog.photo.caption %}<figcaption>{{ blog.photo.caption }}</figcaption>{% endif %}
+                </figure>
+            {% endif %}
+
+            <div class="article-content">{{ blog.content }}</div>
+        </div>
+
+        {% if gallery %}
+            <section class="gallery" aria-label="Galerie du reportage">
+                {% for photo in gallery %}
+                    <a class="gallery-item" href="{{ photo.image.url }}" target="_blank" rel="noopener">
+                        <img src="{{ photo.image.url }}" alt="{{ photo.caption|default:blog.title }}" loading="lazy">
+                        {% if photo.caption %}<span class="gallery-caption">{{ photo.caption }}</span>{% endif %}
+                    </a>
+                {% endfor %}
+            </section>
+        {% endif %}
+
+        <aside class="inline-cta">
+            <div>
+                <h2>Vous préparez un événement similaire ?</h2>
+                <p>Je serais ravi·e d’en parler avec vous.</p>
+            </div>
+            <a class="btn btn-accent" href="{% url 'contact' %}?categorie={{ blog.category.slug }}">Demander un devis</a>
+        </aside>
+
+        {% if related %}
+            <section class="section-tight">
+                <h2 class="section-title small">Dans la même catégorie</h2>
+                <div class="feed-grid">
+                    {% for blog in related %}
+                        {% include 'blog/partials/reportage_card.html' %}
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    </article>
+{% endblock content %}

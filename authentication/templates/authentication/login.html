@@ -1,21 +1,23 @@
-{% extends 'base.html' %}
-{% block title %}Connexion · Embon'antSary{% endblock %}
+{% extends 'public_base.html' %}
+{% block title %}Connexion · {{ site.brand }}{% endblock %}
 {% block content %}
-    <div class="auth-shell">
-        <div class="card auth-card">
-            <header class="page-header centered">
-                <div>
-                    <span class="eyebrow">Bon retour</span>
-                    <h1 class="page-title">Connexion</h1>
-                    <p class="page-lede">Retrouvez les histoires en images de votre communauté.</p>
-                </div>
-            </header>
-            <form method="post" class="form-stack">
-                {% csrf_token %}
-                {{ form.as_p }}
-                <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
-            </form>
-            <p class="auth-footer">Pas encore membre ? <a href="{% url 'signup' %}">Créer un compte</a></p>
+    <div class="container section">
+        <div class="auth-shell">
+            <div class="card auth-card">
+                <header class="page-header centered">
+                    <div>
+                        <span class="eyebrow">Espace photographe</span>
+                        <h1 class="page-title">Connexion</h1>
+                        <p class="page-lede">Accédez à vos reportages et à vos demandes de devis.</p>
+                    </div>
+                </header>
+                <form method="post" class="form-stack">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+                </form>
+                <p class="auth-footer"><a href="{% url 'site_home' %}">← Retour au site</a></p>
+            </div>
         </div>
     </div>
 {% endblock content %}

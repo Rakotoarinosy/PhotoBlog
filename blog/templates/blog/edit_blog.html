@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
-{% block title %}Modifier le billet · Embon'antSary{% endblock %}
+{% block title %}Modifier le reportage · {{ site.brand }}{% endblock %}
 {% block content %}
     <header class="page-header">
         <div>
             <span class="eyebrow">Édition</span>
-            <h1 class="page-title">Modifier le billet</h1>
-            <p class="page-lede">Mettez à jour le titre ou le contenu de votre billet.</p>
+            <h1 class="page-title">Modifier le reportage</h1>
+            <p class="page-lede">Mettez à jour le informations de votre reportage.</p>
         </div>
     </header>
 
@@ -15,13 +15,13 @@
             {{ edit_form.as_p }}
             <div class="form-actions">
                 <button type="submit" class="btn btn-primary">Sauvegarder</button>
-                <a class="btn btn-ghost" href="{% url 'home' %}">Annuler</a>
+                <a class="btn btn-ghost" href="{% url 'view_blog' blog.id %}">Annuler</a>
             </div>
         </form>
     </div>
 
     <div class="card form-card danger-zone">
-        <h2 class="card-title">Supprimer le billet</h2>
+        <h2 class="card-title">Supprimer le reportage</h2>
         <p class="card-subtitle">Cette action est définitive et ne peut pas être annulée.</p>
         <form method="post">
             {% csrf_token %}

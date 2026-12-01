@@ -1,35 +1,50 @@
 {% extends 'base.html' %}
-{% load blog_extras %}
-{% block title %}Votre flux · Embon'antSary{% endblock %}
+{% block title %}Tableau de bord · {{ site.brand }}{% endblock %}
 {% block content %}
     <header class="page-header">
         <div>
-            <span class="eyebrow">Accueil</span>
-            <h1 class="page-title">Votre flux</h1>
-            <p class="page-lede">Les derniers billets et photos des personnes que vous suivez.</p>
+            <span class="eyebrow">Espace photographe</span>
+            <h1 class="page-title">Bonjour {{ user.first_name|default:user.username }}</h1>
+            <p class="page-lede">Gérez vos reportages et suivez les demandes de vos futurs clients.</p>
         </div>
-        {% if perms.blog.add_blog %}
-            <a class="btn btn-primary" href="{% url 'blog_create' %}">✎ Écrire un billet</a>
-        {% endif %}
+        <a class="btn btn-primary" href="{% url 'blog_create' %}">✎ Nouveau reportage</a>
     </header>
 
-    {% if page_obj.object_list %}
-        <div class="feed-grid">
-            {% for instance in page_obj %}
-                {% if instance|model_type == "Blog" %}
-                    {% include "blog/partials/blog_snippet.html" with blog=instance %}
-                {% elif instance|model_type == "Photo" %}
-                    {% include "blog/partials/photo_snippet.html" with photo=instance %}
-                {% endif %}
-            {% endfor %}
-        </div>
-        {% include "partials/page_navigator.html" %}
-    {% else %}
-        <div class="empty-state">
-            <div class="auth-icon" aria-hidden="true">♡</div>
-            <h2>Votre flux est encore vide</h2>
-            <p>Suivez d’autres membres pour voir apparaître leurs billets et leurs photos ici.</p>
-            <a class="btn btn-primary" href="{% url 'follow_users' %}">Trouver des personnes à suivre</a>
-        </div>
+    <div class="stat-grid">
+        <div class="stat"><span class="stat-value">{{ stats.reportages }}</span><span class="stat-label">Reportages publiés</span></div>
+        <div class="stat"><span class="stat-value">{{ stats.photos }}</span><span class="stat-label">Photos en ligne</span></div>
+        <a class="stat{% if stats.quotes_pending %} stat-alert{% endif %}" href="{% url 'quote_requests' %}">
+            <span class="stat-value">{{ stats.quotes_pending }}</span><span class="stat-label">Devis à traiter →</span>
+        </a>
+    </div>
+
+    {% if recent_quotes %}
+        <section class="dash-section">
+            <h2 class="section-title small">Nouvelles demandes</h2>
+            <div class="quote-list">
+                {% for quote in recent_quotes %}
+                    {% include 'blog/partials/quote_row.html' %}
+                {% endfor %}
+            </div>
+        </section>
     {% endif %}
+
+    <section class="dash-section">
+        <h2 class="section-title small">Vos reportages</h2>
+        {% if page_obj.object_list %}
+            <div class="feed-grid">
+                {% for blog in page_obj %}
+                    {% include 'blog/partials/reportage_card.html' %}
+                {% endfor %}
+            </div>
+            {% include 'partials/page_navigator.html' %}
+        {% else %}
+            <div class="empty-state">
+                <div class="auth-icon" aria-hidden="true">✎</div>
+                <h2>Aucun reportage pour l’instant</h2>
+                <p>Publiez votre premier reportage : il apparaîtra aussitôt sur le site public.</p>
+                <a class="btn btn-primary" href="{% url 'blog_create' %}">Créer un reportage</a>
+            </div>
+        {% endif %}
+    </section>
 {% endblock content %}
